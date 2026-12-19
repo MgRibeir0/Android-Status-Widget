@@ -51,6 +51,10 @@ WidgetUpdater.updateAll(context)
 
 Call `WidgetUpdater.updateAll(context)` after writing new data. If you integrate a remote service, perform network work outside the widget provider (for example, in your app's repository or a WorkManager worker), then persist the result and request a widget update.
 
+## Integration examples
+
+See [`docs/examples/`](docs/examples/README.md) for complete, generic integration patterns, including AI agents, CI/CD pipelines, service monitoring, and smart-home automation.
+
 ## Replace the data source
 
 `WidgetRepository` is the persistence boundary. Replace its implementation or introduce an interface and implementations for:
