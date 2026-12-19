@@ -77,6 +77,22 @@ Do not perform network requests directly inside `AppWidgetProvider.onUpdate()`. 
 - Change `MainActivity` into your own configuration screen.
 - Change `applicationId` and `namespace` before publishing a fork.
 
+## Automated APK builds
+
+GitHub Actions builds debug APKs automatically on pushes to `main`, pull requests targeting `main`, version tags (`v*`), and manual workflow runs.
+
+Each build publishes these downloadable artifacts:
+
+- `app-arm64-v8a-debug.apk`
+- `app-armeabi-v7a-debug.apk`
+- `app-x86_64-debug.apk`
+- `app-x86-debug.apk`
+- `app-universal-debug.apk` (contains all configured ABI splits)
+
+Open the repository's **Actions** tab, select **Android APK**, open a successful run, and download the `android-status-widget-apks` artifact. These are debug-signed APKs intended for testing and sideloading; a production release should use a securely configured release signing key.
+
+The project currently contains Kotlin/Java code only and no native libraries. ABI-specific APK outputs are provided for distribution/testing consistency; the same app bytecode can run across supported Android ABIs.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
