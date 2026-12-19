@@ -77,19 +77,37 @@ Do not perform network requests directly inside `AppWidgetProvider.onUpdate()`. 
 - Change `MainActivity` into your own configuration screen.
 - Change `applicationId` and `namespace` before publishing a fork.
 
-## Automated APK builds
+## Automated APK builds and releases
 
-GitHub Actions builds debug APKs automatically on pushes to `main`, pull requests targeting `main`, version tags (`v*`), and manual workflow runs.
+GitHub Actions builds debug APKs on pushes to `main`, pull requests targeting `main`, and manual workflow runs. These are available as the `android-status-widget-debug-apks` artifact for 30 days.
 
-Each build publishes these downloadable artifacts:
+Pushing a version tag such as `v0.1.0` triggers a signed release build. The workflow creates a GitHub Release with generated release notes and attaches:
 
-- `app-arm64-v8a-debug.apk`
-- `app-armeabi-v7a-debug.apk`
-- `app-x86_64-debug.apk`
-- `app-x86-debug.apk`
-- `app-universal-debug.apk` (contains all configured ABI splits)
+- `app-arm64-v8a-release.apk`
+- `app-armeabi-v7a-release.apk`
+- `app-x86_64-release.apk`
+- `app-x86-release.apk`
+- `app-universal-release.apk`
 
-Open the repository's **Actions** tab, select **Android APK**, open a successful run, and download the `android-status-widget-apks` artifact. These are debug-signed APKs intended for testing and sideloading; a production release should use a securely configured release signing key.
+### Configure release signing (one-time setup)
+
+Create a private Android upload/release keystore locally and keep a secure backup. Never commit the keystore or passwords to the repository. Add these four repository Actions secrets under **Settings → Secrets and variables → Actions**:
+
+- `ANDROID_KEYSTORE_BASE64`: Base64-encoded keystore file.
+- `ANDROID_KEYSTORE_PASSWORD`: keystore password.
+- `ANDROID_KEY_ALIAS`: key alias.
+- `ANDROID_KEY_PASSWORD`: key password.
+
+For example, encode the keystore locally with `base64 -w 0 release-keystore.jks` (Linux). Store the output directly in the `ANDROID_KEYSTORE_BASE64` secret. The other three values are the credentials chosen when creating the keystore.
+
+After configuring the secrets, create and push a version tag:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The release workflow intentionally fails if signing secrets are missing; it never silently publishes an unsigned production APK. Keep the keystore and its credentials safe: future updates must be signed with the same key to install as updates over an existing app.
 
 The project currently contains Kotlin/Java code only and no native libraries. ABI-specific APK outputs are provided for distribution/testing consistency; the same app bytecode can run across supported Android ABIs.
 
