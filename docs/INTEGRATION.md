@@ -24,3 +24,7 @@ Keep credentials out of the widget and never embed private API keys in a public 
 | awaiting approval | `waiting` |
 | completed | `success` |
 | failed | `error` |
+
+## More examples
+
+See [Integration examples](examples/README.md) for AI agents, CI/CD pipelines, service monitoring, and smart-home automation.
