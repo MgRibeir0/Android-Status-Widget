@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Status Widget</string>
+    <string name="widget_name">Status Widget</string>
+    <string name="widget_description">A generic widget for displaying application status.</string>
+    <string name="default_title">My Service</string>
+    <string name="default_message">Waiting for an update</string>
+</resources>
